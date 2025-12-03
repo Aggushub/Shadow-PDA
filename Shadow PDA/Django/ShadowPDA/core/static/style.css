@@ -1,0 +1,133 @@
+#weather-widget {
+    width: 100px;
+    background-color: rgba(0, 0, 0, 0.9);
+    box-shadow: 0 4px 6px rgba(0, 255, 255, 0.2), 0 2px 4px rgba(0, 255, 255, 0.1);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    color: #0ff;
+
+    border: 1px solid #b4f6fb;
+    /* Light blue border */
+    border-top-left-radius: 20px;
+    /* Top left corner radius */
+    border-top-right-radius: 20px;
+    /* Top right corner radius */
+    border-bottom-left-radius: 20px;
+    /* Top left corner radius */
+    border-bottom-right-radius: 20px;
+    /* Top right corner radius */
+    text-align: center;
+    box-shadow: 0 0 10px #64e6ef;
+    /* Light blue glow */
+}
+
+.weather-info {
+    color: #0ff;
+    font-weight: bold;
+    border-left: 2px solid #0ff;
+    border-bottom: 4px solid #0ff;
+    border-right: 2px solid #0ff;
+    border-top: 4px solid #0ff;
+    background-color: rgba(0, 0, 0, 0.9);
+    padding: 0.5rem;
+    border-radius: 0 0 1rem 0;
+}
+
+.weather-info:last-child {
+    border-radius: 0 1.5rem 0 1.5rem;
+}
+
+.weather-info .underline {
+    text-decoration: underline;
+}
+
+/* Add styles for the access box */
+.access-box {
+    color: #0ff;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    margin-top: 12px;
+    border: 1px solid #b4f6fb;
+    /* Light blue border */
+    border-top-left-radius: 20px;
+    /* Top left corner radius */
+    border-top-right-radius: 20px;
+    /* Top right corner radius */
+    text-align: center;
+    box-shadow: 0 0 10px #64e6ef;
+    /* Light blue glow */
+}
+
+.access-box h2 {
+
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.access-box p {
+    color: #b4f6fb;
+    /* Set text color to white */
+}
+
+.access-box1 {
+
+    color: #0ff;
+    max-width: 600px;
+    height: 300px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #b4f6fb;
+    /* Light blue border */
+    text-align: center;
+    box-shadow: 0 0 10px #64e6ef;
+    /* Light blue glow */
+    overflow: auto;
+    /* or overflow: scroll; */
+}
+
+.access-box2 {
+    max-width: 600px;
+    height: 100px;
+    background-color: #000;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #b4f6fb;
+    /* Light blue border */
+    text-align: center;
+    box-shadow: 0 0 10px #64e6ef;
+    /* Light blue glow */
+
+    border: 1px solid #b4f6fb;
+    /* Light blue border */
+
+    border-bottom-left-radius: 20px;
+    /* Top left corner radius */
+    border-bottom-right-radius: 20px;
+    /* Top right corner radius */
+}
+
+
+.message-container {
+    margin-bottom: 10px;
+    overflow: auto;
+}
+
+.user-message {
+    background-color: #1f2937b3;
+    color: #0ff;
+    padding: 10px;
+    border-radius: 10px;
+    float: left;
+}
+
+.assistant-message {
+    background-color: #1f2937b3;
+    color: #0ff;
+    padding: 10px;
+    border-radius: 10px;
+    float: right;
+}

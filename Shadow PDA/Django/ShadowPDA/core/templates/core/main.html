@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Shadow PDA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  
+
+  <style>
+    .form-control::placeholder {
+      color: #0ff;
+      /* Placeholder color */
+    }
+  </style>
+</head>
+
+<body style="
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #0a0a0a;
+    ">
+  <div class="container" style="margin-top: 7%">
+    <div class="row">
+      
+
+     <div class="col" id="weather-widget">
+  <div id="loading-" style="color:#0ff;">Loading System Info...</div>
+  
+  <div id="system-box" style="display:none; color:#0ff;">
+    <div id="date" style="font-weight:bold; margin-bottom:5px;"></div>
+    <div id="time" style="font-size:1.2em; margin-bottom:5px;"></div>
+    <div><strong>Status:</strong> System Active</div>
+    <div><strong>Mode:</strong> Monitoring</div>
+  </div>
+</div>
+ 
+
+      <div class="col-7" style="background-color: black">
+        <div class="access-box">
+          <h2>Shadow</h2>
+          <h2>An Intelligent Integrated Application</h2>
+        </div>
+        <div class="access-box1">
+          <div class="container" style="margin-left: -10px">
+            <div class="row align-items-center">
+              <div class="row align-items-center">
+                <div class="col-auto">
+                  <button class="btn p-0" style="background-color: transparent; border: none">
+                    <img class="img-fluid rounded-circle" width="74px" height="74px"
+                      src="{% static 'images/Glowing.gif' %}" alt="assistant avatar" style="border-radius: 50%" />
+                  </button>
+                </div>
+                <div class="col">
+                  <div class="text-white text-sm">Welcome Mate</div>
+                </div>
+              </div>
+            </div>
+            <div class="row mt-2">
+              <div>
+                <div class="p-2" id="chat-history">
+                  <!-- Messages will be appended here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container mt-2 access-box2">
+          <form id="chat-form">
+            <div class="row">
+              <div class="col-md-8">
+                <input id="user-input" style="background-color: #1f2937b3; color: #0ff" type="text" class="form-control"
+                  placeholder="Enter your message" />
+              </div>
+              <div class="col-md-4">
+                <button id="send-button" style="
+                      width: 120px;
+                      display: none;
+                      background-color: #1f2937b3;
+                      color: #0ff;
+                      border: 2px solid #b4f6fb;
+                      box-shadow: 0 0 10px #64e6ef;
+                      margin-left: 15%;
+                    " type="submit" class="btn px-4 py-1 rounded-xl" value="0">
+                  Send
+                </button>
+
+                <button id="mic-button" style="
+                      width: 120px;
+                      background-color: #1f2937b3;
+                      color: #0ff;
+                      border: 2px solid #b4f6fb;
+                      box-shadow: 0 0 10px #64e6ef;
+                    " type="submit" class="btn px-4 py-1 rounded-xl" value="1">
+                  <i class="bi bi-mic"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="col" style="background-color: transparent">
+        <div style="margin-top: 80%">
+          <svg class="ll" width="210" height="210" id="jarvis-like">
+            <defs>
+              <filter id="light-circle">
+                <feGaussianBlur result="blurred" in="SourceGraphic" stdDeviation="1" />
+              </filter>
+            </defs>
+
+            <circle cx="105" cy="105" r="100" style="
+                  fill: transparent;
+                  stroke: #b4f6fb;
+                  stroke-width: 2;
+                  stroke-dasharray: 50, 5;
+                " />
+            <circle cx="105" cy="105" r="95" style="fill: transparent; stroke: #64e6ef; stroke-width: 1.5" />
+
+            <circle cx="105" cy="105" r="80" style="
+                  fill: transparent;
+                  stroke: #b4f6fb;
+                  stroke-width: 10;
+                  stroke-dasharray: 2, 2.29;
+                ">
+              <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 105 105"
+                to="360 105 105" dur="10s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="105" cy="105" r="61" transform="rotate(0 105 105)" style="
+                  fill: transparent;
+                  stroke: #b4f6fb;
+                  stroke-width: 2;
+                  stroke-dasharray: 50, 25;
+                ">
+              <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 105 105"
+                to="-360 105 105" dur="10s" repeatCount="indefinite" />
+            </circle>
+
+            <circle cx="105" cy="105" r="50" style="
+                  fill: transparent;
+                  stroke: #64e6ef;
+                  stroke-width: 15;
+                  filter: url(#light-circle);
+                " />
+            <circle cx="105" cy="105" r="40" style="fill: transparent; stroke: #64e6ef; stroke-width: 2" />
+
+            <path d="M 105 120 L 130 95 L 80 95 z" style="fill: #d1fbfc; stroke: #b4f6fb; stroke-width: 5" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  var automation = false;
+  let option = '1';
+
+  const userInput = document.getElementById("user-input");
+  const sendButton = document.getElementById("send-button");
+  const micButton = document.getElementById("mic-button");
+
+  // Toggle mic/send button visibility
+  userInput.addEventListener("input", function () {
+    if (userInput.value.trim() === "") {
+      option = '1';
+      sendButton.style.display = "none";
+      micButton.style.display = "block";
+    } else {
+      option = '0';
+      sendButton.style.display = "block";
+      micButton.style.display = "none";
+    }
+  });
+
+  // --- DATE & TIME UPDATE ---
+  function updateDateTime() {
+    const now = new Date();
+    const date = now.toLocaleDateString(undefined, {
+      weekday: 'long', year: 'numeric', month: 'short', day: 'numeric'
+    });
+    const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    document.getElementById("date").textContent = date;
+    document.getElementById("time").textContent = time;
+  }
+
+  window.addEventListener("load", () => {
+    const loadingText = document.getElementById("loading-");
+    const systemBox = document.getElementById("system-box");
+
+    let dots = 0;
+    const loadingInterval = setInterval(() => {
+      dots = (dots + 1) % 4;
+      loadingText.innerText = "Loading System Info" + ".".repeat(dots);
+    }, 500);
+
+    setTimeout(() => {
+      clearInterval(loadingInterval);
+      loadingText.style.display = "none";
+      systemBox.style.display = "block";
+      updateDateTime();
+      setInterval(updateDateTime, 1000);
+    }, 2000);
+  });
+
+  // --- CHAT HANDLER ---
+  // --- CHAT HANDLER ---
+document.getElementById("chat-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  const userInputValue = userInput.value.trim();
+  if (!userInputValue && option === '0') return;
+  sendMessage(userInputValue);
+});
+
+// --- SEND MESSAGE FUNCTION ---
+async function sendMessage(inputText) {
+  if (!inputText) return;
+  
+  updateUserMessage(inputText);
+
+  const formData = new FormData();
+  formData.append("automation", automation ? "true" : "false");
+  formData.append("option", "0");
+  formData.append("userInputValue", inputText);
+
+  try {
+    const response = await fetch("{% url 'ai_chatbot' %}", {
+      method: "POST",
+      body: formData,
+      headers: { "X-CSRFToken": "{{ csrf_token }}" },
+    });
+
+    const data = await response.json();
+    const reply = data.message || "⚠️ No response from Shadow";
+    updateAssistantMessage(reply);
+    speak(reply); // Shadow speaks aloud
+  } catch (error) {
+    console.error("Error:", error);
+    updateAssistantMessage("⚠️ Error connecting to Shadow");
+  }
+
+  userInput.value = "";
+  option = "1";
+  sendButton.style.display = "none";
+  micButton.style.display = "block";
+}
+
+  // --- MESSAGE UPDATER ---
+  function updateUserMessage(message) {
+    const chatHistory = document.getElementById("chat-history");
+    const msg = document.createElement("div");
+    msg.classList.add("message-container");
+    msg.innerHTML = `
+      <div class="user-message" style="background-color:#1f2937b3;color:#fff;padding:10px;border-radius:10px;float:right;margin-bottom:5px;">
+        <p>${message}</p>
+      </div>`;
+    chatHistory.appendChild(msg);
+    chatHistory.scrollTop = chatHistory.scrollHeight;
+  }
+
+  function updateAssistantMessage(message) {
+    const chatHistory = document.getElementById("chat-history");
+    const msg = document.createElement("div");
+    msg.classList.add("message-container");
+    msg.innerHTML = `
+      <div class="assistant-message" style="background-color:#1f2937b3;color:#fff;padding:10px;border-radius:10px;float:left;margin-bottom:5px;">
+        <p>${message}</p>
+      </div>`;
+    chatHistory.appendChild(msg);
+    chatHistory.scrollTop = chatHistory.scrollHeight;
+  }
+
+  function speak(text) {
+  if (!text) return;
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-US";
+  speech.rate = 1; // speed
+  speech.pitch = 1; // tone
+  speech.volume = 1; // loudness
+  window.speechSynthesis.cancel(); // cancel any previous speech
+  window.speechSynthesis.speak(speech);
+}
+  
+// --- SPEECH RECOGNITION HANDLER ---
+let recognition;
+if ("webkitSpeechRecognition" in window) {
+  recognition = new webkitSpeechRecognition();
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.lang = "en-IN";
+
+  recognition.onstart = function () {
+    console.log("🎤 Listening...");
+    updateUserMessage("🎤 Listening...");
+  };
+
+  recognition.onresult = function (event) {
+    const transcript = event.results[0][0].transcript.trim();
+    console.log("✅ Recognized:", transcript);
+    userInput.value = transcript; // Set recognized text in input box
+    sendMessage(transcript); // Trigger AI response
+  };
+
+  recognition.onerror = function (event) {
+    console.error("❌ Speech recognition error:", event.error);
+    updateAssistantMessage("⚠️ Sorry, I couldn't understand that.");
+  };
+
+  recognition.onend = function () {
+    console.log("🛑 Listening stopped.");
+  };
+} else {
+  console.warn("❌ Speech Recognition not supported in this browser.");
+  updateAssistantMessage("Speech recognition not supported on this browser.");
+}
+
+
+</script>
+</body>
+
+</html>
